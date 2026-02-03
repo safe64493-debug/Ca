@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ادامه</title>
+
+<style>
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; font-family:sans-serif; background:black; }
+#cover { position:fixed; width:100%; height:100%; object-fit:cover; z-index:3; top:0; left:0; }
+#text { position:fixed; bottom:40px; width:100%; text-align:center; color:white; font-size:20px; z-index:4; text-shadow:0 0 10px #000; }
+#camera { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; display:none; z-index:1; }
+#bow { position:fixed; top:18%; left:55%; width:90px; z-index:2; display:none; transform:rotate(-8deg); filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+</style>
+</head>
+
+<body onclick="startCamera()">
+
+<img id="cover" src="photo.png" alt="">
+<div id="text">برای ادامه صفحه را لمس کنید</div>
+
+<video id="camera" autoplay playsinline></video>
+<img id="bow" src="bow.png" alt="bow">
+
+<script>
+function startCamera() {
+  const video = document.getElementById("camera");
+  const cover = document.getElementById("cover");
+  const text  = document.getElementById("text");
+  const bow   = document.getElementById("bow");
+
+  navigator.mediaDevices.getUserMedia({ video:{facingMode:"user"}, audio:false })
+    .then(stream => {
+      video.srcObject = stream;
+      video.style.display = "block";
+      cover.style.display = "none";
+      text.style.display = "none";
+      bow.style.display  = "block";
+    })
+    .catch(() => { alert("اجازه دسترسی به دوربین داده نشد"); });
+
+  document.body.onclick = null;
+}
+</script>
+
+</body>
+</html>
