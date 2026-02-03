@@ -6,11 +6,47 @@
 <title>ادامه</title>
 
 <style>
-html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; font-family:sans-serif; background:black; }
-#cover { position:fixed; width:100%; height:100%; object-fit:cover; z-index:3; top:0; left:0; }
-#text { position:fixed; bottom:40px; width:100%; text-align:center; color:white; font-size:20px; z-index:4; text-shadow:0 0 10px #000; }
-#camera { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; display:none; z-index:1; }
-#bow { position:fixed; top:18%; left:55%; width:90px; z-index:2; display:none; transform:rotate(-8deg); filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+html, body {
+  margin:0; padding:0; width:100%; height:100%;
+  overflow:hidden; font-family:sans-serif; background:black;
+}
+
+/* عکس اولیه */
+#cover {
+  position: fixed; inset:0;
+  width:100%; height:100%;
+  object-fit: cover; z-index:3;
+}
+
+/* متن روی عکس */
+#text {
+  position: fixed; bottom:40px; width:100%;
+  text-align:center; color:white; font-size:20px;
+  z-index:4; text-shadow:0 0 10px #000;
+}
+
+/* ویدیو دوربین */
+#camera {
+  position: fixed; inset:0;
+  width:100%; height:100%; object-fit:cover;
+  display:none; z-index:1;
+}
+
+/* پاپیون روی سر */
+#bow {
+  position: fixed; top:18%; left:55%;
+  width:90px; z-index:2; display:none;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));
+  pointer-events:none;
+}
+
+/* گل‌ها */
+.flower {
+  position: fixed;
+  pointer-events: none;
+  z-index:2;
+}
 </style>
 </head>
 
@@ -23,6 +59,7 @@ html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; font
 <img id="bow" src="bow.png" alt="bow">
 
 <script>
+// روشن کردن دوربین و نمایش پاپیون
 function startCamera() {
   const video = document.getElementById("camera");
   const cover = document.getElementById("cover");
@@ -36,10 +73,30 @@ function startCamera() {
       cover.style.display = "none";
       text.style.display = "none";
       bow.style.display  = "block";
+
+      startFlowerRain(); // شروع بارش گل
     })
     .catch(() => { alert("اجازه دسترسی به دوربین داده نشد"); });
 
   document.body.onclick = null;
+}
+
+// بارش گل
+let flowerInterval;
+function startFlowerRain() {
+  flowerInterval = setInterval(() => {
+    const flower = document.createElement("img");
+    flower.src = "flower.png";
+    flower.className = "flower";
+    flower.style.width = 40 + Math.random()*30 + "px";
+    flower.style.left = Math.random()*100 + "vw";
+    flower.style.top = "-50px";
+    document.body.appendChild(flower);
+
+    const duration = 4000 + Math.random()*3000;
+    flower.animate([{top:"-50px"}, {top:"110vh"}], {duration:duration, iterations:1, easing:"linear"});
+    setTimeout(() => flower.remove(), duration);
+  }, 300); // هر 0.3 ثانیه یک گل
 }
 </script>
 
